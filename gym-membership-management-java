@@ -1,0 +1,190 @@
+import java.util.ArrayList;
+import java.util.Scanner;
+
+class Member {
+
+    private int memberId;
+    private String memberName;
+    private String membershipPlan;
+    private String phoneNumber;
+
+    public Member(int memberId, String memberName, String membershipPlan, String phoneNumber) {
+        this.memberId = memberId;
+        this.memberName = memberName;
+        this.membershipPlan = membershipPlan;
+        this.phoneNumber = phoneNumber;
+    }
+
+    public int getMemberId() {
+        return memberId;
+    }
+
+    public void update(String memberName, String membershipPlan, String phoneNumber) {
+        this.memberName = memberName;
+        this.membershipPlan = membershipPlan;
+        this.phoneNumber = phoneNumber;
+    }
+
+    public void display() {
+        System.out.println("-------------------------------");
+        System.out.println("Member ID       : " + memberId);
+        System.out.println("Member Name     : " + memberName);
+        System.out.println("Membership Plan : " + membershipPlan);
+        System.out.println("Phone Number    : " + phoneNumber);
+    }
+}
+
+public class GymMembershipManagementSystem {
+
+    static Scanner sc = new Scanner(System.in);
+    static ArrayList<Member> members = new ArrayList<>();
+    static int nextId = 1;
+
+    public static void main(String[] args) {
+
+        int choice;
+
+        do {
+
+            System.out.println("\n========== GYM MEMBERSHIP MANAGEMENT SYSTEM ==========");
+            System.out.println("1. Add Member");
+            System.out.println("2. View Members");
+            System.out.println("3. Search Member");
+            System.out.println("4. Update Member");
+            System.out.println("5. Delete Member");
+            System.out.println("6. Exit");
+
+            System.out.print("Enter Choice: ");
+            choice = sc.nextInt();
+
+            switch (choice) {
+
+                case 1:
+                    addMember();
+                    break;
+
+                case 2:
+                    viewMembers();
+                    break;
+
+                case 3:
+                    searchMember();
+                    break;
+
+                case 4:
+                    updateMember();
+                    break;
+
+                case 5:
+                    deleteMember();
+                    break;
+
+                case 6:
+                    System.out.println("Thank You!");
+                    break;
+
+                default:
+                    System.out.println("Invalid Choice!");
+            }
+
+        } while (choice != 6);
+
+    }
+
+    static void addMember() {
+
+        sc.nextLine();
+
+        System.out.print("Enter Member Name: ");
+        String name = sc.nextLine();
+
+        System.out.print("Enter Membership Plan: ");
+        String plan = sc.nextLine();
+
+        System.out.print("Enter Phone Number: ");
+        String phone = sc.nextLine();
+
+        members.add(new Member(nextId++, name, plan, phone));
+
+        System.out.println("Member Added Successfully.");
+    }
+
+    static void viewMembers() {
+
+        if (members.isEmpty()) {
+            System.out.println("No Members Found.");
+            return;
+        }
+
+        for (Member member : members) {
+            member.display();
+        }
+    }
+
+    static void searchMember() {
+
+        System.out.print("Enter Member ID: ");
+        int id = sc.nextInt();
+
+        for (Member member : members) {
+
+            if (member.getMemberId() == id) {
+                member.display();
+                return;
+            }
+
+        }
+
+        System.out.println("Member Not Found.");
+    }
+
+    static void updateMember() {
+
+        System.out.print("Enter Member ID: ");
+        int id = sc.nextInt();
+        sc.nextLine();
+
+        for (Member member : members) {
+
+            if (member.getMemberId() == id) {
+
+                System.out.print("Enter New Member Name: ");
+                String name = sc.nextLine();
+
+                System.out.print("Enter New Membership Plan: ");
+                String plan = sc.nextLine();
+
+                System.out.print("Enter New Phone Number: ");
+                String phone = sc.nextLine();
+
+                member.update(name, plan, phone);
+
+                System.out.println("Member Updated Successfully.");
+                return;
+            }
+
+        }
+
+        System.out.println("Member Not Found.");
+    }
+
+    static void deleteMember() {
+
+        System.out.print("Enter Member ID: ");
+        int id = sc.nextInt();
+
+        for (Member member : members) {
+
+            if (member.getMemberId() == id) {
+
+                members.remove(member);
+
+                System.out.println("Member Deleted Successfully.");
+                return;
+            }
+
+        }
+
+        System.out.println("Member Not Found.");
+    }
+}
